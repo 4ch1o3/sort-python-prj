@@ -1,6 +1,7 @@
 from time import time
 
-def binarySearch(list, target, first, last) :
+# returns index of the target
+def binarySearch(list: list, target: str, first: int, last: int) :
     while first <= last :
         mid = (first + last) // 2
 
@@ -8,11 +9,11 @@ def binarySearch(list, target, first, last) :
             return mid
         elif list[mid] > target :
             last = mid - 1
-        else : # list[mid] < target
+        else :
             first = mid + 1
+    return -1
 
-# Read names and scores
-# using with phrase to close files automatically
+
 with open("./sample-data/English.txt", 'r') as f :
     eng_data = [line.split() for line in f]
 
@@ -27,25 +28,24 @@ start = time()
 eng_names = [line[0] for line in eng_data]
 eng_scores = [line[1] for line in eng_data]
 
-# sort with names
 sorted_kor = sorted(kor_data, key=str)
 sorted_math = sorted(math_data, key=str)
 
+# sorted list of names of kor_data == math_data
 sorted_kor_names = [line[0] for line in sorted_kor]
+
 sorted_kor_scores = [line[1] for line in sorted_kor]
+sorted_math_scores = [line[1] for line in sorted_math]
 
-sorted_math_names = [line[0] for line in sorted_math]
-sorted_kor_scores = [line[1] for line in sorted_math]
+sorted_idx = []
+for name in eng_names :
+    sorted_idx.append(binarySearch(sorted_kor_names, name, 0, len(sorted_kor_names)-1))
 
-# binary search를 통해서 english name이 몇 번째에 들어있는지 알아냄
-# 
-
-# for i in range(1, len(eng_names)):
-#     # Calculate avg score searching by index
-    
-#     pass
+# eng_names[0] == sorted_kor_names[sorted_idx[0]]
+for i in range(0, len(eng_data)) :
+    avg = (int(sorted_kor_scores[sorted_idx[i]]) + int(sorted_math_scores[sorted_idx[i]]) + int(eng_scores[i])) / 3
+    print(eng_names[i], avg)
 
 end = time()
-
-elapsed_time = end - start
-print(elapsed_time)
+elapsed = end - start
+print("Elapsed time : ", elapsed, " seconds")
