@@ -21,24 +21,24 @@ start = time()
 
 # get names from Englist.txt
 names = [name[0] for name in eng_data]
-name_order = tuple(names) # change list to tuple to make unchangeable
 
 # get kor_scores and math_scores with the order of English.txt
-for name in name_order :
+for name in names :
     i = 0
     while name != kor_data[i][0] :
         i += 1
     kor_scores.append(kor_data[i][1])
 
-for name in name_order :
+for name in names :
     i = 0
     while name != math_data[i][0] :
         i += 1
     math_scores.append(math_data[i][1])
 
+
 # calculate avg score and print
 i = 0
-for name in name_order :
+for name in names :
     avg = (int(eng_scores[i]) + int(kor_scores[i]) + int(math_scores[i]))/3
     i += 1
     print(name, avg)

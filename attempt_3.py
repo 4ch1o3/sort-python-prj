@@ -11,7 +11,7 @@ def binarySearch(list: list, target: str, first: int, last: int) :
             last = mid - 1
         else :
             first = mid + 1
-    return -1
+    return -1 # if not found
 
 
 with open("./sample-data/English.txt", 'r') as f :
@@ -23,6 +23,7 @@ with open("./sample-data/Korean.txt", 'r') as f :
 with open("./sample-data/Math.txt", 'r') as f :
     math_data = [line.split() for line in f]
 
+# runtime
 start = time()
 
 eng_names = [line[0] for line in eng_data]
@@ -37,15 +38,17 @@ sorted_kor_names = [line[0] for line in sorted_kor]
 sorted_kor_scores = [line[1] for line in sorted_kor]
 sorted_math_scores = [line[1] for line in sorted_math]
 
-sorted_idx = []
+sorted_idx = [] # store where ith eng_name is in the sorted list
 for name in eng_names :
     sorted_idx.append(binarySearch(sorted_kor_names, name, 0, len(sorted_kor_names)-1))
 
-# eng_names[0] == sorted_kor_names[sorted_idx[0]]
-for i in range(0, len(eng_data)) :
-    avg = (int(sorted_kor_scores[sorted_idx[i]]) + int(sorted_math_scores[sorted_idx[i]]) + int(eng_scores[i])) / 3
-    print(eng_names[i], avg)
+i = 0
+for name in eng_names :
+    avg = (int(eng_scores[i]) + int(sorted_kor_scores[sorted_idx[i]]) + int(sorted_math_scores[sorted_idx[i]]))/3
+    i += 1
+    print(name, avg)
 
 end = time()
+
 elapsed = end - start
 print("Elapsed time : ", elapsed, " seconds")
