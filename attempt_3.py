@@ -42,6 +42,7 @@ sorted_idx = [] # store where ith eng_name is in the sorted list
 for name in eng_names :
     sorted_idx.append(binarySearch(sorted_kor_names, name, 0, len(sorted_kor_names)-1))
 
+
 i = 0
 for name in eng_names :
     avg = (int(eng_scores[i]) + int(sorted_kor_scores[sorted_idx[i]]) + int(sorted_math_scores[sorted_idx[i]]))/3
@@ -49,6 +50,5 @@ for name in eng_names :
     print(name, avg)
 
 end = time()
-
 elapsed = end - start
 print("Elapsed time : ", elapsed, " seconds")

@@ -35,7 +35,6 @@ for name in names :
         i += 1
     math_scores.append(math_data[i][1])
 
-
 # calculate avg score and print
 i = 0
 for name in names :
@@ -44,5 +43,5 @@ for name in names :
     print(name, avg)
 
 end = time()
-runtime = end - start
-print("Elapsed Time : ", runtime, " seconds")
+elapsed = end - start
+print("Elapsed Time : ", elapsed, " seconds")

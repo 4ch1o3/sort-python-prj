@@ -34,5 +34,5 @@ for name in eng_names:
     print(name, avg)
 
 end = time()
-runtime = end - start
-print("Elapsed Time : ", runtime, " seconds")
+elapsed = end - start
+print("Elapsed Time : ", elapsed, " seconds")
